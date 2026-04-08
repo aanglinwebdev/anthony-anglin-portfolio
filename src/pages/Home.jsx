@@ -6,10 +6,7 @@ import About from "../components/About";
 function Home() {
   return (
     <div className="home">
-      <Hero />
-      <About />
-      <Portfolio />
-      <Contact />
+      <Hero />      
     </div>
   );
 }

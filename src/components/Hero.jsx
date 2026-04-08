@@ -1,25 +1,75 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import "./Hero.modules.css";
+
 function Hero() {
+  const roles = [
+    "Frontend Developer",
+    "React Developer",
+    "UI Builder"
+  ];
 
-    function handleViewWork() {
-    const portfolioSection = document.getElementById("portfolio");
+  const [text, setText] = useState("");
+  const [index, setIndex] = useState(0);
 
-    portfolioSection.scrollIntoView({
-      behavior: "smooth"
-    });
-  }
+  useEffect(() => {
+    let current = 0;
+    const interval = setInterval(() => {
+      setText(roles[index].slice(0, current + 1));
+      current++;
+
+      if (current === roles[index].length) {
+        setTimeout(() => {
+          current = 0;
+          setIndex((prev) => (prev + 1) % roles.length);
+        }, 1000);
+      }
+    }, 100);
+
+    return () => clearInterval(interval);
+  }, [index]);
+
   return (
-    <section style={{ padding: "60px 20px", textAlign: "center" }}>
-      <h1>Hi, I'm Anthony Anglin</h1>
-      <h2>Frontend Developer</h2>
+    <section className="hero">
+      <div className="hero-content">
 
-      <p>
-        I build responsive web applications using React, JavaScript,
-        and modern web technologies.
-      </p>
+        <h1>
+          Hi, I’m <span>Anthony Anglin</span>
+        </h1>
 
-      <button onClick={handleViewWork} style={{ marginTop: "20px", padding: "10px 20px" }}>
-        View My Work
-      </button>
+        <h2 className="typing-text">
+          {text}
+          <span className="cursor">|</span>
+        </h2>
+
+        <p>
+          I build modern, responsive web applications using React and
+          focus on clean UI and great user experience.
+        </p>
+
+        <div className="hero-buttons">
+          <Link to="/projects">
+            <button className="btn primary">View Projects</button>
+          </Link>
+
+          <Link to="/contact">
+            <button className="btn secondary">Contact Me</button>
+          </Link>
+        </div>
+
+        <section className="skills">
+  <h2>Skills</h2>
+
+  <div className="skills-grid">
+    <span>React</span>
+    <span>JavaScript</span>
+    <span>CSS</span>
+    <span>Git</span>
+    <span>Responsive Design</span>
+  </div>
+</section>
+
+      </div>
     </section>
   );
 }
