@@ -1,6 +1,6 @@
 import { projects } from "../data/projectsData";
 import ProjectCard from "../components/ProjectCard";
-import "../components/ProjectCard.modules.css"
+import "../components/ProjectCard.css"
 
 function ProjectsPage() {
   return (

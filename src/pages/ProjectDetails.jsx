@@ -1,65 +1,132 @@
 import { useParams, Link } from "react-router-dom";
 import { projects } from "../data/projectsData";
-import "./ProjectDetails.module.css";
+import "./ProjectDetails.css";
 
 function ProjectDetails() {
   const { id } = useParams();
 
-  // Convert id to number to match your data
-  const project = projects.find(
-    (p) => p.id === Number(id)
-  );
+  const project = projects.find((p) => p.id === id);
 
   if (!project) {
-    return <h2>Project not found</h2>;
+    return (
+      <section className="project-details not-found">
+        <div className="project-details-container">
+          <h2>Project not found</h2>
+          <Link to="/projects" className="btn secondary back-btn">
+            ← Back to Projects
+          </Link>
+        </div>
+      </section>
+    );
   }
 
   return (
-    <div className="page">
     <section className="project-details">
+      <div className="project-details-container">
+        <Link to="/projects" className="btn secondary back-btn">
+          ← Back to Projects
+        </Link>
 
-      {/* Back Button */}
-      <Link to="/projects">
-        <button className="btn secondary">← Back to Projects</button>
-      </Link>
+        <header className="project-header">
+          <h1 className="project-title">{project.title}</h1>
+          {project.subtitle && (
+            <p className="project-subtitle">{project.subtitle}</p>
+          )}
+        </header>
 
-      {/* Title */}
-      <h1 className="project-title">{project.title}</h1>
+        <img
+          src={project.image}
+          alt={project.title}
+          className="project-image"
+        />
 
-      {/* Image */}
-      <img
-        src={project.image}
-        alt={project.title}
-        className="project-image"
-      />
+        <div className="project-links">
+          {project.live && project.live !== "#" && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noreferrer"
+              className="btn primary"
+            >
+              Live Demo
+            </a>
+          )}
 
-      {/* Description */}
-      <p className="project-description">
-        {project.description}
-      </p>
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className="btn secondary"
+            >
+              GitHub
+            </a>
+          )}
+        </div>
 
-      {/* Tech Stack */}
-      <div className="tech-stack">
-        {project.tech.map((tech, index) => (
-          <span key={index} className="tech-badge">
-            {tech}
-          </span>
-        ))}
+        <div className="project-section">
+          <h2>Overview</h2>
+          <p>{project.overview}</p>
+        </div>
+
+        <div className="project-section">
+          <h2>Problem</h2>
+          <p>{project.problem}</p>
+        </div>
+
+        <div className="project-section">
+          <h2>Goal</h2>
+          <p>{project.goal}</p>
+        </div>
+
+        <div className="project-section">
+          <h2>Tech Stack</h2>
+          <div className="tech-stack">
+            {project.tech.map((tech) => (
+              <span key={tech} className="tech-badge">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="project-section">
+          <h2>Key Features</h2>
+          <ul className="project-list">
+            {project.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="project-section">
+          <h2>Challenges & Fixes</h2>
+          <ul className="project-list">
+            {project.challenges.map((challenge) => (
+              <li key={challenge}>{challenge}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="project-section">
+          <h2>What I Learned</h2>
+          <ul className="project-list">
+            {project.learnings.map((learning) => (
+              <li key={learning}>{learning}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="project-section">
+          <h2>Next Improvements</h2>
+          <ul className="project-list">
+            {project.nextSteps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ul>
+        </div>
       </div>
-
-      {/* Buttons */}
-      <div className="project-buttons">
-        <a href={project.live} target="_blank" rel="noreferrer">
-          <button className="btn primary">Live Demo</button>
-        </a>
-
-        <a href={project.github} target="_blank" rel="noreferrer">
-          <button className="btn secondary">GitHub</button>
-        </a>
-      </div>
-
     </section>
-    </div>
   );
 }
 
