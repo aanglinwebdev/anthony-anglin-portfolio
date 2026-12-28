@@ -1,132 +1,188 @@
+import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { projects } from "../data/projectsData";
 import "./ProjectDetails.css";
 
 function ProjectDetails() {
   const { id } = useParams();
-
-  const project = projects.find((p) => p.id === id);
+  const project = projects.find((item) => item.id === id);
+  const [failedImage, setFailedImage] = useState(null);
 
   if (!project) {
     return (
-      <section className="project-details not-found">
-        <div className="project-details-container">
-          <h2>Project not found</h2>
-          <Link to="/projects" className="btn secondary back-btn">
+      <main className="case-study-page">
+        <div className="case-study-container">
+          <h1>Project not found</h1>
+
+          <Link to="/projects" className="case-back">
             ← Back to Projects
           </Link>
         </div>
-      </section>
+      </main>
     );
   }
 
+  const sections = [
+    {
+      title: "Key Responsibilities & Features",
+      items: project.features,
+    },
+    {
+      title: "Challenges & Solutions",
+      items: project.challenges,
+    },
+    {
+      title: "Key Learnings",
+      items: project.learnings,
+    },
+    {
+      title: "Next Steps",
+      items: project.nextSteps,
+    },
+  ];
+
+  const hasLiveDemo =
+    project.live && project.live !== "#";
+
+  const hasExternalLinks =
+    hasLiveDemo || project.github;
+
+  const showImage =
+    project.image && failedImage !== project.image;
+
   return (
-    <section className="project-details">
-      <div className="project-details-container">
-        <Link to="/projects" className="btn secondary back-btn">
+    <main className="case-study-page">
+      <div className="case-study-container">
+
+        <Link to="/projects" className="case-back">
           ← Back to Projects
         </Link>
 
-        <header className="project-header">
-          <h1 className="project-title">{project.title}</h1>
+        <header className="case-header">
+
+          {project.category && (
+            <p className="case-category">
+              {project.category}
+            </p>
+          )}
+
+          <h1>{project.title}</h1>
+
           {project.subtitle && (
-            <p className="project-subtitle">{project.subtitle}</p>
+            <p className="case-subtitle">
+              {project.subtitle}
+            </p>
           )}
         </header>
 
-        <img
-          src={project.image}
-          alt={project.title}
-          className="project-image"
-        />
+        {showImage && (
+          <img
+            src={project.image}
+            alt={project.title}
+            className="case-image"
+            onError={() => setFailedImage(project.image)}
+          />
+        )}
 
-        <div className="project-links">
-          {project.live && project.live !== "#" && (
-            <a
-              href={project.live}
-              target="_blank"
-              rel="noreferrer"
-              className="btn primary"
-            >
-              Live Demo
-            </a>
-          )}
+        <div className="case-layout">
 
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              className="btn secondary"
-            >
-              GitHub
-            </a>
-          )}
-        </div>
+          <div className="case-content">
 
-        <div className="project-section">
-          <h2>Overview</h2>
-          <p>{project.overview}</p>
-        </div>
+            {project.overview && (
+              <section className="case-section">
+                <h2>Overview</h2>
+                <p>{project.overview}</p>
+              </section>
+            )}
 
-        <div className="project-section">
-          <h2>Problem</h2>
-          <p>{project.problem}</p>
-        </div>
+            {project.problem && (
+              <section className="case-section">
+                <h2>The Challenge</h2>
+                <p>{project.problem}</p>
+              </section>
+            )}
 
-        <div className="project-section">
-          <h2>Goal</h2>
-          <p>{project.goal}</p>
-        </div>
+            {project.goal && (
+              <section className="case-section">
+                <h2>Objective</h2>
+                <p>{project.goal}</p>
+              </section>
+            )}
 
-        <div className="project-section">
-          <h2>Tech Stack</h2>
-          <div className="tech-stack">
-            {project.tech.map((tech) => (
-              <span key={tech} className="tech-badge">
-                {tech}
-              </span>
-            ))}
+            {sections
+              .filter(({ items }) => items?.length > 0)
+              .map(({ title, items }) => (
+                <section
+                  key={title}
+                  className="case-section"
+                >
+                  <h2>{title}</h2>
+
+                  <ul className="case-list">
+                    {items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+
           </div>
+
+          <aside className="case-sidebar">
+
+            <section className="case-side-card">
+              <h2>Tools &amp; Skills</h2>
+
+              <ul className="case-tech-list">
+                {project.tech?.map((tech) => (
+                  <li key={tech}>{tech}</li>
+                ))}
+              </ul>
+            </section>
+
+            {hasExternalLinks && (
+              <section className="case-side-card">
+                <h2>Project Links</h2>
+
+                <div className="case-links">
+
+                  {hasLiveDemo && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="case-primary"
+                    >
+                      Live Website ↗
+                    </a>
+                  )}
+
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="case-secondary"
+                    >
+                      GitHub Repository ↗
+                    </a>
+                  )}
+
+                </div>
+              </section>
+            )}
+
+          </aside>
         </div>
 
-        <div className="project-section">
-          <h2>Key Features</h2>
-          <ul className="project-list">
-            {project.features.map((feature) => (
-              <li key={feature}>{feature}</li>
-            ))}
-          </ul>
-        </div>
+        <footer className="case-footer">
+          <Link to="/projects" className="case-back">
+            ← Explore More Projects
+          </Link>
+        </footer>
 
-        <div className="project-section">
-          <h2>Challenges & Fixes</h2>
-          <ul className="project-list">
-            {project.challenges.map((challenge) => (
-              <li key={challenge}>{challenge}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="project-section">
-          <h2>What I Learned</h2>
-          <ul className="project-list">
-            {project.learnings.map((learning) => (
-              <li key={learning}>{learning}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="project-section">
-          <h2>Next Improvements</h2>
-          <ul className="project-list">
-            {project.nextSteps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ul>
-        </div>
       </div>
-    </section>
+    </main>
   );
 }
 

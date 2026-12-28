@@ -1,74 +1,87 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import "./Hero.modules.css";
+import styles from "./Hero.module.css";
+
+const credentials = [
+  {
+    title: "5+ Years",
+    description: "IT & Mathematics teaching",
+  },
+  {
+    title: "BSc",
+    description: "Computer Information Science",
+  },
+  {
+    title: "York University",
+    description: "Full-Stack Web Development",
+  },
+];
 
 function Hero() {
-  const roles = [
-    "Frontend Developer",
-    "React Developer",
-    "UI Builder"
-  ];
-
-  const [text, setText] = useState("");
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    let current = 0;
-    const interval = setInterval(() => {
-      setText(roles[index].slice(0, current + 1));
-      current++;
-
-      if (current === roles[index].length) {
-        setTimeout(() => {
-          current = 0;
-          setIndex((prev) => (prev + 1) % roles.length);
-        }, 1000);
-      }
-    }, 100);
-
-    return () => clearInterval(interval);
-  }, [index]);
-
   return (
-    <section className="hero">
-      <div className="hero-content">
+    <section className={styles.hero}>
+      <div className={styles.container}>
+        <div className={styles.heroGrid}>
+          <div className={styles.content}>
+            <p className={styles.location}>
+              Mississauga, Ontario, Canada
+            </p>
 
-        <h1>
-          Hi, I’m <span>Anthony Anglin</span>
-        </h1>
+            <h1 className={styles.name}>
+              Anthony Anglin
+            </h1>
 
-        <h2 className="typing-text">
-          {text}
-          <span className="cursor">|</span>
-        </h2>
+            <h2 className={styles.headline}>
+              Technical Support &amp; IT Systems
+            </h2>
 
-        <p>
-          I build modern, responsive web applications using React and
-          focus on clean UI and great user experience.
-        </p>
+            <p className={styles.description}>
+              IT professional with a background in
+              system administration, technical
+              troubleshooting, user training and web
+              development. I combine technical knowledge
+              with hands-on operations experience to help
+              people and organizations use technology
+              effectively.
+            </p>
 
-        <div className="hero-buttons">
-          <Link to="/projects">
-            <button className="btn primary">View Projects</button>
-          </Link>
+            <div className={styles.actions}>
+              <Link
+                to="/projects"
+                className={styles.primaryButton}
+              >
+                View Projects →
+              </Link>
 
-          <Link to="/contact">
-            <button className="btn secondary">Contact Me</button>
-          </Link>
+              <Link
+                to="/contact"
+                className={styles.secondaryButton}
+              >
+                Contact Me
+              </Link>
+            </div>
+          </div>
+
+          <div className={styles.portrait}>
+            <img
+              src="/images/anthony-anglin.png"
+              alt="Professional portrait of Anthony Anglin"
+              width="400"
+              height="500"
+            />
+          </div>
         </div>
 
-        <section className="skills">
-  <h2>Skills</h2>
-
-  <div className="skills-grid">
-    <span>React</span>
-    <span>JavaScript</span>
-    <span>CSS</span>
-    <span>Git</span>
-    <span>Responsive Design</span>
-  </div>
-</section>
-
+        <ul className={styles.credentials}>
+          {credentials.map((credential) => (
+            <li
+              key={credential.title}
+              className={styles.credential}
+            >
+              <strong>{credential.title}</strong>
+              <span>{credential.description}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -1,22 +1,36 @@
 import { projects } from "../data/projectsData";
 import ProjectCard from "../components/ProjectCard";
-import "../components/ProjectCard.css"
+import "../components/ProjectCard.css";
 
 function ProjectsPage() {
+  const featuredProjects = projects.filter(
+    (project) => project.featured !== false
+  );
+
   return (
-    <section className="container">
-      
-      <h1 style={{ textAlign: "center", marginBottom: "30px" }}>
-        My Projects
-      </h1>
+    <main className="projects-page">
+      <div className="projects-container">
+        <header className="projects-intro">
+          <h1>Projects &amp; Case Studies</h1>
 
-      <div className="projects-grid">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
+          <p>
+            A selection of professional IT experience,
+            application development and technical
+            projects demonstrating practical
+            problem-solving and technical capabilities.
+          </p>
+        </header>
+
+        <div className="projects-grid">
+          {featuredProjects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+            />
+          ))}
+        </div>
       </div>
-
-    </section>
+    </main>
   );
 }
 

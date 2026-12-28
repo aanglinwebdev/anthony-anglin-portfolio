@@ -1,63 +1,83 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import styles from "./Navbar.module.css";
+
+const navigation = [
+  { label: "Home", path: "/" },
+  { label: "About", path: "/about" },
+  { label: "Projects", path: "/projects" },
+  { label: "Contact", path: "/contact" },
+];
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const toggleMenu = () => {
-    setMenuOpen(!menuOpen);
-  };
-
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <nav className={styles.navbar}>
-
-      <div className={styles.logo}>
-        <Link to="/">Anthony Anglin</Link>
-      </div>
-
-      <div
-        className={`${styles.hamburger} ${menuOpen ? styles.active : ""}`}
-        onClick={toggleMenu}
+    <header className={styles.header}>
+      <nav
+        className={styles.navbar}
+        aria-label="Main navigation"
       >
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
+        <Link
+          to="/"
+          className={styles.logo}
+          onClick={closeMenu}
+        >
+          Anthony Anglin
+        </Link>
 
-      <ul
-        className={`${styles.navLinks} ${menuOpen ? styles.showMenu : ""}`}
-      >
-        <li>
-          <Link to="/" onClick={closeMenu}>
-            Home
-          </Link>
-        </li>
+        <button
+          type="button"
+          className={styles.hamburger}
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls="main-navigation"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
 
-        <li>
-          <Link to="/about" onClick={closeMenu}>
-            About
-          </Link>
-        </li>
+        <ul
+          id="main-navigation"
+          className={`${styles.navLinks} ${
+            menuOpen ? styles.showMenu : ""
+          }`}
+        >
+          {navigation.map(({ label, path }) => (
+            <li key={path}>
+              <NavLink
+                to={path}
+                end={path === "/"}
+                onClick={closeMenu}
+                className={({ isActive }) =>
+                  `${styles.navLink} ${
+                    isActive ? styles.current : ""
+                  }`
+                }
+              >
+                {label}
+              </NavLink>
+            </li>
+          ))}
 
-        <li>
-          <Link to="/projects" onClick={closeMenu}>
-            Projects
-          </Link>
-        </li>
-
-        <li>
-          <Link to="/contact" onClick={closeMenu}>
-            Contact
-          </Link>
-        </li>
-      </ul>
-
-    </nav>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/anthonyanglin/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.linkedin}
+              onClick={closeMenu}
+            >
+              LinkedIn ↗
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
   );
 }
 

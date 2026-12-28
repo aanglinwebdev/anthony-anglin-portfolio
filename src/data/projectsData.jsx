@@ -1,79 +1,204 @@
 export const projects = [
   {
-    id: "portfolio-website",
-    title: "Portfolio Website",
-    subtitle: "A responsive personal portfolio built with React and Vite",
+    id: "tablets-in-schools",
+    category: "Professional IT Case Study",
+    title: "Tablets in Schools",
+    subtitle: "Educational technology and end-user support",
     description:
-      "A polished portfolio website showcasing my frontend projects, technical skills, and growing ability to build responsive React applications.",
+      "Hands-on system administration, device management, technical troubleshooting and user training at Belmont Academy.",
     overview:
-      "This portfolio was built to present my work in a professional way while strengthening my React skills through reusable components, routing, responsive layouts, and deployment.",
+      "As part of my responsibilities at Belmont Academy, I supported the use of tablets by teachers and students within the school environment.",
     problem:
-      "I needed a portfolio that went beyond a basic static site and actually demonstrated frontend development skills in a practical, recruiter-facing format.",
+      "Teachers and students required technical assistance to use their devices effectively and resolve hardware, software and connectivity issues.",
     goal:
-      "Create a clean, modern portfolio that highlights my projects, improves my presentation as a frontend developer, and gives me a strong foundation for future case studies and business-focused work.",
-    tech: ["React", "JavaScript", "CSS", "Vite", "React Router", "Vercel"],
+      "Support the reliable use of educational technology and help users resolve technical difficulties.",
+    tech: [
+      "Device Management",
+      "Technical Support",
+      "Wi-Fi",
+      "User Accounts",
+      "Access Control",
+    ],
     features: [
-      "Responsive multi-section layout",
-      "Projects page with reusable ProjectCard components",
-      "Dynamic ProjectDetails pages using React Router",
-      "Contact form for direct outreach",
-      "Deployed live using Vercel"
+      "Configured and prepared tablets for use.",
+      "Installed and updated applications.",
+      "Managed teacher and student accounts.",
+      "Troubleshot hardware and software issues.",
+      "Supported wireless network connectivity.",
+      "Delivered technical training to teachers and students.",
+      "Tracked tablet inventory and distribution.",
     ],
     challenges: [
-      "Resolved routing issues with dynamic project pages",
-      "Fixed type mismatches between route params and project data",
-      "Improved component structure to make the portfolio easier to maintain"
+      "Addressing device and connectivity issues.",
+      "Supporting users with different levels of technical knowledge.",
+      "Escalating provider-level technical issues to external IT teams.",
     ],
     learnings: [
-      "How to structure a React portfolio more professionally",
-      "How dynamic routing connects URL parameters to rendered content",
-      "How UI polish and layout consistency affect user experience"
+      "The importance of clear technical communication.",
+      "Practical device administration and troubleshooting.",
+      "Balancing technical support with user needs.",
     ],
-    nextSteps: [
-      "Turn project pages into stronger case studies",
-      "Improve hero section and project presentation",
-      "Add more polished UI/UX details such as spacing, hierarchy, and animations"
-    ],
-    image: "/images/portfolio.png",
-    github: "https://github.com/aanglinwebdev/anthony-anglin-portfolio",
-    live: "https://anthony-anglin-portfolio.vercel.app"
+    nextSteps: [],
   },
+
+  {
+    id: "workflow-automation",
+    category: "AI-Assisted Personal Project",
+    title: "Workflow Automation & Reporting",
+    subtitle: "Automated documentation and file management",
+    description:
+      "An AI-assisted personal project combining automated screenshot capture, structured file organization, cloud synchronization and reporting.",
+    overview:
+      "I developed and tested a personal documentation workflow through iterative AI-assisted development, defining requirements and validating its functionality.",
+    problem:
+      "Manually capturing screenshots, organizing records and preparing reports was repetitive and time-consuming.",
+    goal:
+      "Automate documentation and improve consistency across a recurring digital workflow.",
+    tech: [
+      "Python",
+      "MQL5",
+      "Automation",
+      "CSV",
+      "Google Drive",
+    ],
+    features: [
+      "Automated event-based screenshot capture.",
+      "Structured file and folder organization.",
+      "Categorization of records.",
+      "Python-based file synchronization workflow.",
+      "Weekly and monthly CSV reporting.",
+    ],
+    challenges: [
+      "Defining requirements for automated workflows.",
+      "Troubleshooting file synchronization and reporting issues.",
+      "Testing and refining functionality across multiple environments.",
+    ],
+    learnings: [
+      "Workflow automation and systematic problem-solving.",
+      "Testing and validating AI-assisted software changes.",
+      "Organizing digital records for reporting and review.",
+    ],
+    nextSteps: [],
+  },
+
+  {
+    id: "where-am-i",
+    category: "Archived Academic Project",
+    title: "Where Am I",
+    subtitle: "Location-based full-stack web application",
+    description:
+      "An academic web development project involving location-based functionality and full-stack application concepts.",
+    overview:
+      "This project was completed as part of my web development studies. The original source code and live demonstration are no longer accessible.",
+    problem:
+      "Explore how location information and mapping functionality can be incorporated into a web application.",
+    goal:
+      "Apply full-stack development concepts to an interactive location-based application.",
+    tech: [
+      "React",
+      "JavaScript",
+      "Google Maps",
+      "Node.js",
+      "Express",
+      "SQL Server",
+    ],
+    features: [
+      "Location-based application functionality.",
+      "Map integration.",
+      "Frontend and backend development concepts.",
+      "Database integration.",
+    ],
+    challenges: [
+      "Connecting frontend and backend components.",
+      "Working with location-based application functionality.",
+    ],
+    learnings: [
+      "Full-stack application structure.",
+      "API and database integration concepts.",
+      "Practical application development experience.",
+    ],
+    nextSteps: [],
+  },
+
+  {
+    id: "portfolio-website",
+    category: "Frontend Development",
+    title: "Professional Portfolio",
+    subtitle: "Responsive React portfolio website",
+    description:
+      "A professional website presenting my technical experience, education, skills and project case studies.",
+    overview:
+      "This portfolio demonstrates modular React development, reusable components, responsive layouts, data-driven case studies and web deployment.",
+    problem:
+      "My original portfolio needed improvements in visual presentation, career positioning, layout consistency and dependency maintenance.",
+    goal:
+      "Create a professional, accessible portfolio aligned with technical support and IT career opportunities.",
+    tech: [
+      "React",
+      "JavaScript",
+      "CSS Modules",
+      "Vite",
+      "React Router",
+      "Git",
+      "Vercel",
+    ],
+    features: [
+      "Responsive layout and mobile navigation.",
+      "Reusable React components.",
+      "Data-driven project case studies.",
+      "Consistent global styling.",
+      "Professional experience and education pages.",
+      "Version-controlled development workflow.",
+    ],
+    challenges: [
+      "Corrected conflicting global CSS rules.",
+      "Updated vulnerable project dependencies.",
+      "Improved navigation and layout consistency.",
+      "Implemented conditional project image rendering.",
+    ],
+    learnings: [
+      "Component-based application architecture.",
+      "Responsive interface design.",
+      "Dependency maintenance and production build verification.",
+      "Git branching and incremental development.",
+    ],
+    nextSteps: [],
+    github:
+      "https://github.com/aanglinwebdev/anthony-anglin-portfolio",
+    live:
+      "https://anthony-anglin-portfolio.vercel.app/",
+  },
+
   {
     id: "task-manager-app",
+    featured: false,
+    category: "Practice Project",
     title: "Task Manager App",
-    subtitle: "A simple task management application built with React",
+    subtitle: "React development practice",
     description:
-      "A task manager app focused on core frontend skills like state management, controlled inputs, and rendering dynamic lists.",
+      "A simple application for practising React components and state management.",
     overview:
-      "This project was built to practice core React concepts in a practical way by creating a simple interface for managing tasks.",
+      "This project was created to practise fundamental React development concepts.",
     problem:
-      "I wanted a project that would help me strengthen the fundamentals of React by working with user input, state updates, and UI rendering.",
+      "Practise managing user input and application state.",
     goal:
-      "Build a simple but functional app that demonstrates my understanding of React fundamentals and clean component-based development.",
-    tech: ["React", "JavaScript", "CSS"],
+      "Create a basic interactive task management interface.",
+    tech: [
+      "React",
+      "JavaScript",
+      "CSS",
+    ],
     features: [
-      "Add and manage tasks through a simple interface",
-      "Controlled form inputs",
-      "Dynamic rendering of task items",
-      "Component-based structure"
+      "Controlled form inputs.",
+      "Dynamic task lists.",
+      "Component-based architecture.",
     ],
     challenges: [
-      "Managing state updates correctly when adding or changing tasks",
-      "Keeping the UI simple while still making the app feel usable"
+      "Managing application state.",
     ],
     learnings: [
-      "Improved my understanding of state and controlled forms",
-      "Learned how small apps still benefit from clean component structure",
-      "Built more confidence working with interactive React UIs"
+      "React state management fundamentals.",
     ],
-    nextSteps: [
-      "Add task completion states",
-      "Add local storage persistence",
-      "Improve styling and user experience"
-    ],
-    image: "/images/tasks.png",
-    github: "https://github.com/yourgithub/tasks",
-    live: "#"
-  }
+    nextSteps: [],
+  },
 ];
-

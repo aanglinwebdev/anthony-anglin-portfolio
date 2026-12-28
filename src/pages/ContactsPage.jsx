@@ -2,10 +2,9 @@ import Contact from "../components/Contact";
 
 function ContactPage() {
   return (
-    <>
-      <h1>Contact</h1>
+    <main>
       <Contact />
-    </>
+    </main>
   );
 }
 
