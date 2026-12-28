@@ -82,44 +82,59 @@ export const projects = [
   },
 
   {
-    id: "where-am-i",
-    category: "Archived Academic Project",
-    title: "Where Am I",
-    subtitle: "Location-based full-stack web application",
-    description:
-      "An academic web development project involving location-based functionality and full-stack application concepts.",
-    overview:
-      "This project was completed as part of my web development studies. The original source code and live demonstration are no longer accessible.",
-    problem:
-      "Explore how location information and mapping functionality can be incorporated into a web application.",
-    goal:
-      "Apply full-stack development concepts to an interactive location-based application.",
-    tech: [
-      "React",
-      "JavaScript",
-      "Google Maps",
-      "Node.js",
-      "Express",
-      "SQL Server",
-    ],
-    features: [
-      "Location-based application functionality.",
-      "Map integration.",
-      "Frontend and backend development concepts.",
-      "Database integration.",
-    ],
-    challenges: [
-      "Connecting frontend and backend components.",
-      "Working with location-based application functionality.",
-    ],
-    learnings: [
-      "Full-stack application structure.",
-      "API and database integration concepts.",
-      "Practical application development experience.",
-    ],
-    nextSteps: [],
-  },
+  id: "where-am-i",
+  category: "Academic Team Project",
+  title: "Where Am I (WAI)",
+  subtitle: "Location-based video and business discovery platform",
 
+  description:
+    "A collaborative short-form video application designed to connect businesses and customers through location-based discovery, personalized recommendations and user interaction.",
+
+  overview:
+    "Developed as a team project during my full-stack web development studies at York University. WAI was designed to allow business owners and customers to publish short-form videos, interact with one another and discover relevant businesses and video content based on location and user preferences. My primary contributions involved user authentication, backend development, UI design, testing and troubleshooting. The source repository remains private.",
+
+  problem:
+    "Customers need efficient ways to discover businesses relevant to their location and interests, while business owners need opportunities to showcase their products and services through engaging video content.",
+
+  goal:
+    "Develop an interactive platform combining short-form video, business discovery, location-based functionality and user authentication.",
+
+  tech: [
+    "User Authentication",
+    "Node.js",
+    "Express",
+    "React",
+    "JavaScript",
+    "SQL Server",
+    "Google Maps",
+  ],
+
+  features: [
+    "Team project: short-form video content and user interaction.",
+    "Team project: location-based business and video discovery.",
+    "Team project: recommendations based on user preferences.",
+    "My contribution: user authentication and supporting backend development.",
+    "My contribution: application testing and technical troubleshooting.",
+    "My contribution: user interface design.",
+    "Collaborative development within a shared codebase.",
+  ],
+
+  challenges: [
+    "Working with user authentication and backend functionality.",
+    "Testing application behavior and troubleshooting technical issues.",
+    "Collaborating with team members across different application components.",
+  ],
+
+  learnings: [
+    "Practical application authentication and backend development.",
+    "Software testing and technical issue diagnosis.",
+    "Understanding frontend and backend interactions.",
+    "Collaborative full-stack application development.",
+    "User-centered interface design.",
+  ],
+
+  nextSteps: [],
+},
   {
     id: "portfolio-website",
     category: "Frontend Development",
